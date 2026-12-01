@@ -739,3 +739,42 @@ body {
         line-height: 1.2;
     }
 }
+/* WHEAT — NAVIGATION FIX */
+
+.navigation {
+    display: flex !important;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.navigation.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    z-index: 9999;
+}
+
+@media (max-width: 768px) {
+    .navigation {
+        top: 85px;
+        left: 20px;
+        right: 20px;
+        width: auto;
+    }
+
+    .navigation.active {
+        display: flex !important;
+    }
+
+    .navigation a {
+        display: block;
+        color: #493722;
+        font-size: 18px;
+        padding: 8px 0;
+    }
+}
