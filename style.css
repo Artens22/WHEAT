@@ -1,0 +1,210 @@
+/* Убираем стандартные отступы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основной экран */
+body {
+    background-color: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Центральный блок */
+.container {
+    text-align: center;
+}
+
+/* Заголовок */
+h1 {
+    color: #ff1744;
+    font-size: 42px;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+/* Подзаголовок */
+p {
+    color: #888888;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* Поле секретного кода */
+.password-box {
+    margin-top: 40px;
+}
+
+input {
+    display: block;
+    width: 280px;
+    padding: 15px;
+    margin: 0 auto 15px;
+
+    background: #111;
+    border: 1px solid #ff1744;
+    border-radius: 8px;
+
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+}
+
+input::placeholder {
+    color: #777;
+}
+
+/* Кнопка */
+button {
+    padding: 14px 35px;
+
+    background: #ff1744;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c9002b;
+    transform: scale(1.05);
+}
+
+/* Сообщение */
+#message {
+    margin-top: 20px;
+    color: #ff1744;
+}
+
+/* Экран START */
+.start-screen {
+    display: none;
+    margin-top: 30px;
+}
+
+.start-button {
+    width: 180px;
+    height: 65px;
+
+    background: #ff1744;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 22px;
+    letter-spacing: 5px;
+
+    box-shadow: 0 0 25px rgba(255, 23, 68, 0.4);
+
+    cursor: pointer;
+}
+
+/* Полноэкранный экран с сердцем */
+.love-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    width: 100%;
+    height: 100vh;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background: #050505;
+    overflow: hidden;
+}
+
+/* Область рисования */
+#heartCanvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+    transform-origin: center;
+}
+
+#heartCanvas.beating {
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+/* Надпись внутри сердца */
+.love-screen h2 {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 32px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #ff1744;
+
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.love-screen h2.beating {
+    opacity: 1;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 30px;
+        letter-spacing: 4px;
+    }
+
+    .container p {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+
+    .password-box input {
+        width: 85%;
+        max-width: 300px;
+    }
+
+    .start-button {
+        width: 160px;
+        height: 60px;
+    }
+
+    .love-screen h2 {
+        font-size: 25px;
+        letter-spacing: 3px;
+    }
+
+}

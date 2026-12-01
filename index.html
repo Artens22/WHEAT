@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ONLY FOR YOU ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Главный экран -->
+    <div class="container">
+
+        <h1>ONLY FOR YOU</h1>
+
+        <p>Something special is waiting for you...</p>
+
+        <!-- Секретный код -->
+        <div class="password-box" id="passwordBox">
+
+            <input type="password" id="secretCode" placeholder="Enter secret code">
+
+            <button onclick="checkCode()">UNLOCK</button>
+
+            <p id="message"></p>
+
+        </div>
+
+        <!-- Экран START -->
+        <div class="start-screen" id="startScreen">
+
+            <button class="start-button" onclick="startLove()">
+                START
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Экран с сердцем -->
+    <div class="love-screen" id="loveScreen">
+
+        <canvas id="heartCanvas"></canvas>
+
+        <h2>I LOVE YOU</h2>
+
+    </div>
+
+
+    <!-- Подключение JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
