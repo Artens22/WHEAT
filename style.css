@@ -656,3 +656,45 @@ body {
         min-height: 350px;
     }
 }
+/* =================================
+   WHEAT — MOBILE MENU FIX
+================================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 25px 20px;
+    }
+
+    .bread-menu {
+        position: relative;
+        z-index: 102;
+        width: 65px;
+        height: 44px;
+    }
+
+    .navigation {
+        position: absolute;
+        top: 85px;
+        left: 20px;
+        right: 20px;
+        width: auto;
+        padding: 25px;
+        gap: 22px;
+        z-index: 101;
+
+        background: #f5eadb;
+        border: 1px solid #e8d8c2;
+        border-radius: 18px;
+        box-shadow: 0 15px 35px rgba(73, 55, 34, 0.12);
+    }
+
+    .navigation a {
+        display: block;
+        font-size: 18px;
+        padding: 5px 0;
+    }
+}
