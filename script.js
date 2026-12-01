@@ -49,7 +49,7 @@ const breads = [
     {
         name: "Croissant",
         description: "Нежный сливочный круассан",
-        image: "images/bread.avif"
+        image: "images/bread1.avif"
     },
     {
         name: "Whole Wheat",
