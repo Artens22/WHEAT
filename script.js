@@ -49,17 +49,17 @@ const breads = [
     {
         name: "Croissant",
         description: "Нежный сливочный круассан",
-        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85"
+        image: "images/bread.avif"
     },
     {
         name: "Whole Wheat",
         description: "Хлеб из цельнозерновой муки",
-        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85"
+        image: "images/bread2.avif"
     },
     {
         name: "Rye Bread",
         description: "Традиционный ржаной хлеб",
-        image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=700&q=85"
+        image: "images/bread3.avif"
     },
     {
         name: "Focaccia",
@@ -69,17 +69,17 @@ const breads = [
     {
         name: "Brioche",
         description: "Мягкая французская сдоба",
-        image: "https://images.unsplash.com/photo-1534620808146-d33bb39128b2?auto=format&fit=crop&w=700&q=85"
+        image: "images/bread4.avif"
     },
     {
         name: "Country Bread",
         description: "Домашний деревенский хлеб",
-        image: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=700&q=85"
+        image: "images/bread5.avif"
     },
     {
         name: "Cinnamon Roll",
         description: "Булочка с корицей",
-        image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=85"
+        image: "images/bread6.avif"
     }
 ];
 
