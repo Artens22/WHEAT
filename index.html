@@ -5,56 +5,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ONLY FOR YOU ❤️</title>
+    <title>WHEAT — Artisan Bakery</title>
+    <meta name="description" content="WHEAT — демонстрационный проект авторской пекарни с натуральной выпечкой.">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- Шапка сайта -->
+    <header class="header">
+        <button class="bread-menu" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home">Главная</a>
+            <a href="#menu">Меню</a>
+            <a href="#about">О нас</a>
+        </nav>
+    </header>
+
     <!-- Главный экран -->
-    <div class="container">
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-image">
+                <!-- Здесь будет фотография пекарни -->
+            </div>
 
-        <h1>ONLY FOR YOU</h1>
+            <div class="hero-content">
+                <p class="hero-subtitle">ARTISAN BAKERY</p>
+                <h1>WHEAT</h1>
+                <p class="hero-description">
+                    The beauty of simple things.
+                </p>
+            </div>
 
-        <p>Something special is waiting for you...</p>
+            <div class="hero-side-text">
+                FRESHLY BAKED · NATURALLY MADE
+            </div>
+        </section>
 
-        <!-- Секретный код -->
-        <div class="password-box" id="passwordBox">
+        <!-- Раздел меню -->
+        <section class="menu-section" id="menu">
+            <div class="section-heading">
+                <p>MADE WITH LOVE</p>
+                <h2>Наша выпечка</h2>
+            </div>
 
-            <input type="password" id="secretCode" placeholder="Enter secret code">
-
-            <button onclick="checkCode()">UNLOCK</button>
-
-            <p id="message"></p>
-
-        </div>
-
-        <!-- Экран START -->
-        <div class="start-screen" id="startScreen">
-
-            <button class="start-button" onclick="startLove()">
-                START
+            <button class="menu-reveal" id="revealMenu">
+                <span>Открыть коллекцию</span>
+                <span class="reveal-arrow">↓</span>
             </button>
 
-        </div>
+            <div class="bread-grid" id="breadGrid">
+                <!-- Здесь появятся 9 видов выпечки -->
+            </div>
+        </section>
 
-    </div>
+        <!-- Раздел о нас -->
+        <section class="about-section" id="about">
+            <div class="about-image">
+                <!-- Здесь будет фотография процесса выпечки -->
+            </div>
 
+            <div class="about-content">
+                <p>OUR STORY</p>
+                <h2>История, которая начинается с хлеба</h2>
+                <p>
+                    WHEAT — это любовь к простым вещам,
+                    натуральным ингредиентам и традициям
+                    настоящей выпечки.
+                </p>
+            </div>
+        </section>
+    </main>
 
-    <!-- Экран с сердцем -->
-    <div class="love-screen" id="loveScreen">
+    <!-- Подвал -->
+    <footer class="footer">
+        <h2>WHEAT</h2>
+        <p>ARTISAN BAKERY</p>
 
-        <canvas id="heartCanvas"></canvas>
+        <nav class="footer-navigation">
+            <a href="#home">Главная</a>
+            <a href="#menu">Меню</a>
+            <a href="#about">О нас</a>
+        </nav>
 
-        <h2>I LOVE YOU</h2>
+        <p class="demo-label">
+            Демонстрационный проект. Не является действующей пекарней.
+        </p>
 
-    </div>
+        <p class="copyright">© 2026 WHEAT</p>
+    </footer>
 
-
-    <!-- Подключение JavaScript -->
     <script src="script.js"></script>
-
 </body>
 
 </html>
