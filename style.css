@@ -118,9 +118,11 @@ button {
     width: 48vw;
     height: 70vh;
     border-radius: 0 400px 400px 0;
-    background:
-        linear-gradient(rgba(50, 35, 20, 0.05), rgba(50, 35, 20, 0.05)),
-        "images/bread.jpeg" center / cover no-repeat;
+
+    background-image: url("images/bread.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 .hero-content {
@@ -640,8 +642,7 @@ body {
     height: 480px;
     min-height: 480px;
 
-    background-image: "images/bread.jpeg";
-
+    background-image: url("images/bread.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
