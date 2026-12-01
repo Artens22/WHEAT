@@ -120,7 +120,7 @@ button {
     border-radius: 0 400px 400px 0;
     background:
         linear-gradient(rgba(50, 35, 20, 0.05), rgba(50, 35, 20, 0.05)),
-        url("https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200") center / cover no-repeat;
+        "images/bread.jpeg" center / cover no-repeat;
 }
 
 .hero-content {
@@ -640,7 +640,7 @@ body {
     height: 480px;
     min-height: 480px;
 
-    background-image: url("https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000");
+    background-image: "images/bread.jpeg";
 
     background-size: cover;
     background-position: center;
