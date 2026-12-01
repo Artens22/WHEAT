@@ -698,3 +698,44 @@ body {
         padding: 5px 0;
     }
 }
+/* =================================
+   WHEAT — MOBILE ABOUT FIX
+================================= */
+
+@media (max-width: 768px) {
+
+    .about-section {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+        padding: 80px 25px;
+    }
+
+    .about-section .about-image {
+        width: 100%;
+        height: 350px;
+        min-height: 350px;
+        flex-shrink: 0;
+    }
+
+    .about-content {
+        display: block;
+        width: 100%;
+        min-height: 200px;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        position: relative;
+        z-index: 2;
+    }
+
+    .about-content > p {
+        line-height: 1.8;
+    }
+
+    .about-content h2 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+}
