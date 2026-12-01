@@ -1,4 +1,6 @@
-/* ОСНОВНЫЕ НАСТРОЙКИ */
+/* ===================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+=================================== */
 
 * {
     margin: 0;
@@ -17,16 +19,18 @@ body {
     overflow-x: hidden;
 }
 
+button,
 a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
     font: inherit;
 }
 
-/* ШАПКА */
+button {
+    cursor: pointer;
+}
+
+/* ===================================
+   2. ШАПКА И НАВИГАЦИЯ
+=================================== */
 
 .header {
     position: absolute;
@@ -39,67 +43,81 @@ button {
 
 .bread-menu {
     position: relative;
+    z-index: 102;
     width: 76px;
     height: 48px;
     border: none;
     border-radius: 50% 50% 42% 42%;
-    background: #d9b477;
-    cursor: pointer;
+    background: #d7ad79;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    gap: 5px;
-    box-shadow: inset 0 -5px 0 rgba(110, 67, 29, 0.12);
+    align-items: center;
+    gap: 6px;
     transition: transform 0.3s ease;
 }
 
 .bread-menu:hover {
-    transform: rotate(-7deg) scale(1.08);
+    transform: rotate(-5deg) scale(1.05);
 }
 
 .bread-menu span {
     display: block;
-    width: 25px;
+    width: 30px;
     height: 2px;
-    background: #704b2b;
-    border-radius: 10px;
+    border-radius: 5px;
+    background: #fff8ed;
 }
-
-/* НАВИГАЦИЯ */
 
 .navigation {
     position: absolute;
     top: 100px;
     left: 55px;
+    z-index: 101;
+
     display: flex;
     flex-direction: column;
     gap: 18px;
-    padding: 25px 35px;
+
+    width: 220px;
+    padding: 25px 30px;
+
     background: #f5eadb;
     border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(73, 55, 34, 0.12);
+
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-10px);
-    transition: 0.4s ease;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
 }
 
 .navigation.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
 }
 
 .navigation a {
-    font-size: 16px;
-    transition: color 0.3s ease;
+    color: #493722;
+    text-decoration: none;
+    font-size: 17px;
+    transition: color 0.2s ease;
 }
 
 .navigation a:hover {
-    color: #b7834f;
+    color: #b17a42;
 }
 
-/* ГЛАВНЫЙ ЭКРАН */
+/* ===================================
+   3. ГЛАВНЫЙ ЭКРАН
+=================================== */
 
 .hero {
     position: relative;
@@ -108,6 +126,7 @@ button {
     justify-content: center;
     align-items: center;
     padding: 100px 30px;
+    overflow: hidden;
 }
 
 .hero-image {
@@ -115,8 +134,10 @@ button {
     left: -100px;
     top: 50%;
     transform: translateY(-50%);
+
     width: 48vw;
     height: 70vh;
+
     border-radius: 0 400px 400px 0;
 
     background-image: url("images/bread.jpeg");
@@ -128,175 +149,137 @@ button {
 .hero-content {
     position: relative;
     z-index: 2;
-    text-align: center;
     margin-left: 18%;
+    text-align: center;
 }
 
 .hero-subtitle {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 7px;
-    color: #b28a52;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    letter-spacing: 6px;
 }
 
-.hero h1 {
-    font-size: clamp(75px, 13vw, 180px);
+.hero-content h1 {
+    font-size: clamp(75px, 13vw, 170px);
     font-weight: normal;
-    letter-spacing: 18px;
+    letter-spacing: 12px;
     line-height: 1;
 }
 
 .hero-description {
-    margin-top: 25px;
-    font-size: 18px;
+    margin-top: 20px;
+    font-size: 17px;
     font-style: italic;
-    color: #98764e;
+    letter-spacing: 1px;
 }
 
 .hero-side-text {
     position: absolute;
     right: 35px;
-    top: 50%;
+    bottom: 60px;
     writing-mode: vertical-rl;
-    font-family: Arial, sans-serif;
     font-size: 10px;
     letter-spacing: 4px;
-    color: #aa8b64;
 }
 
-/* РАЗДЕЛ МЕНЮ */
+/* ===================================
+   4. КОЛЛЕКЦИЯ ВЫПЕЧКИ
+=================================== */
 
 .menu-section {
-    padding: 130px 8%;
+    padding: 120px 8%;
     text-align: center;
-    background: #f8f2e9;
+    background: #f8f1e7;
 }
 
-.section-heading p,
-.about-content>p:first-child {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
+.section-heading > p {
+    margin-bottom: 18px;
+    font-size: 12px;
     letter-spacing: 5px;
-    color: #b28a52;
-    margin-bottom: 20px;
 }
 
 .section-heading h2 {
-    font-size: clamp(40px, 6vw, 70px);
+    font-size: clamp(32px, 5vw, 55px);
     font-weight: normal;
 }
 
 .menu-reveal {
-    margin-top: 45px;
-    padding: 17px 30px;
-    border: 1px solid #c6a575;
+    margin: 45px auto 55px;
+    padding: 15px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    color: #493722;
     background: transparent;
-    color: #765333;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: 0.3s ease;
+    border: 1px solid #b99a73;
+    border-radius: 40px;
+
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .menu-reveal:hover {
-    background: #d9b477;
-    color: white;
+    background: #493722;
+    color: #fffefa;
 }
 
 .reveal-arrow {
-    display: inline-block;
-    margin-left: 12px;
-    transition: transform 0.3s ease;
+    font-size: 20px;
 }
 
 .bread-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 35px;
-    margin-top: 60px;
-}
 
-/* РАЗДЕЛ О НАС */
-
-.about-section {
-    display: flex;
-    align-items: center;
-    gap: 9%;
-    padding: 130px 10%;
-}
-
-.about-image {
-    width: 50%;
-    min-height: 480px;
-    border-radius: 250px 250px 0 0;
-    background:
-}
-
-/* =================================
-   АНИМАЦИЯ КОЛЛЕКЦИИ ВЫПЕЧКИ
-================================= */
-
-.bread-grid {
-    opacity: 0;
     max-height: 0;
+    opacity: 0;
     overflow: hidden;
-    margin-top: 0;
-    transform: translateY(35px);
+
     transition:
-        opacity 0.7s ease,
-        transform 0.7s ease,
-        max-height 1s ease,
-        margin-top 0.7s ease;
+        max-height 0.8s ease,
+        opacity 0.5s ease;
 }
 
 .bread-grid.visible {
-    opacity: 1;
     max-height: 3000px;
-    margin-top: 60px;
-    transform: translateY(0);
+    opacity: 1;
+    overflow: visible;
 }
 
-/* КАРТОЧКИ ХЛЕБА */
-
 .bread-card {
+    min-width: 0;
     text-align: left;
-    opacity: 0;
-    transform: translateY(45px);
-    animation: breadAppear 0.8s ease forwards;
-    animation-delay: var(--delay);
+    animation: breadAppear 0.6s ease both;
+    animation-delay: var(--delay, 0s);
 }
 
 .bread-card img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 48% 48% 8px 8px;
     display: block;
-    transition: transform 0.6s ease;
-}
-
-.bread-card:hover img {
-    transform: scale(1.035);
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 180px 180px 12px 12px;
 }
 
 .bread-card h3 {
-    font-size: 25px;
-    font-weight: normal;
     margin-top: 20px;
-    color: #60452b;
+    font-size: 23px;
+    font-weight: normal;
 }
 
 .bread-card p {
-    font-size: 14px;
-    color: #9b8060;
     margin-top: 9px;
+    color: #8b765f;
+    font-size: 14px;
     line-height: 1.6;
 }
 
 @keyframes breadAppear {
     from {
         opacity: 0;
-        transform: translateY(45px);
+        transform: translateY(25px);
     }
 
     to {
@@ -305,476 +288,276 @@ button {
     }
 }
 
-/* АДАПТАЦИЯ */
-
-@media (max-width: 768px) {
-    .bread-grid.visible {
-        margin-top: 40px;
-    }
-
-    .bread-card h3 {
-        font-size: 21px;
-    }
-}
-
-/* =================================
-   ИСТОРИЯ WHEAT
-================================= */
+/* ===================================
+   5. О НАС
+=================================== */
 
 .about-section {
     position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 9%;
+    padding: 130px 10%;
     overflow: hidden;
-    background: #fffefa;
 }
 
 .about-image {
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 25px 60px rgba(89, 62, 33, 0.12);
-}
+    width: 100%;
+    min-height: 520px;
+    border-radius: 250px 250px 0 0;
 
-.about-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg,
-            transparent 60%,
-            rgba(68, 43, 20, 0.15));
+    background-image: url("images/bread.jpeg");
+    background-position: center;
+    background-size: cover;
 }
 
 .about-content {
+    position: relative;
+    z-index: 2;
     opacity: 0;
-    transform: translateY(35px);
-    transition: opacity 0.9s ease, transform 0.9s ease;
+    visibility: hidden;
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        visibility 0.8s ease;
 }
 
 .about-content.visible {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
 }
 
+.about-content > p:first-child {
+    margin-bottom: 25px;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
 .about-content h2 {
-    max-width: 550px;
-    color: #59432c;
+    margin-bottom: 25px;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: normal;
+    line-height: 1.2;
 }
 
-.about-content h2::after {
-    content: "";
-    display: block;
-    width: 75px;
-    height: 2px;
-    background: #d3b27a;
-    margin-top: 30px;
+.about-content > p:last-child {
+    color: #806d57;
+    font-size: 16px;
+    line-height: 1.9;
 }
 
-.about-content>p:last-child {
-    max-width: 460px;
-    margin-top: 25px;
+/* ===================================
+   6. ПОДВАЛ
+=================================== */
+
+.footer {
+    padding: 75px 25px 35px;
+    text-align: center;
+    background: #493722;
+    color: #fff8ed;
 }
 
-/* ДЕКОРАТИВНАЯ НАДПИСЬ */
-
-.about-section::after {
-    content: "WHEAT";
-    position: absolute;
-    right: -25px;
-    bottom: 10px;
-    font-size: clamp(80px, 14vw, 190px);
-    color: rgba(215, 187, 145, 0.10);
-    letter-spacing: 15px;
-    pointer-events: none;
-    z-index: 0;
+.footer h2 {
+    font-size: 55px;
+    font-weight: normal;
+    letter-spacing: 8px;
 }
 
-.about-content {
-    position: relative;
-    z-index: 1;
+.footer > p {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
 }
 
-.about-image {
-    z-index: 1;
+.footer-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin: 35px 0;
 }
 
-/* АДАПТАЦИЯ */
-
-@media (max-width: 768px) {
-    .about-section::after {
-        font-size: 80px;
-        right: -10px;
-    }
+.footer-navigation a {
+    color: #fff8ed;
+    text-decoration: none;
+    font-size: 14px;
 }
 
-/* =================================
-   WHEAT — MOBILE IMPROVEMENTS
-================================= */
+.footer-navigation a:hover {
+    color: #d7ad79;
+}
 
-@media (max-width: 768px) {
+.footer .footer-note {
+    margin-top: 45px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
 
-    /* Главный экран */
+.footer > p:last-child {
+    margin-top: 20px;
+    color: #c8b49a;
+    font-size: 11px;
+}
 
-    .hero {
-        min-height: 780px;
-        padding: 0 20px 100px;
-    }
+/* ===================================
+   7. ПЛАНШЕТЫ
+=================================== */
 
+@media (max-width: 900px) {
     .hero-image {
-        top: 100px;
-        left: -20px;
-        width: 88%;
-        height: 390px;
-        border-radius: 0 220px 220px 0;
+        width: 48vw;
+        height: 55vh;
     }
 
     .hero-content {
-        margin-top: 350px;
+        margin-left: 15%;
     }
 
-    .hero h1 {
-        font-size: clamp(65px, 16vw, 90px);
-        letter-spacing: 7px;
+    .bread-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .hero-subtitle {
-        font-size: 9px;
-        letter-spacing: 4px;
+    .about-section {
+        gap: 5%;
+        padding: 100px 7%;
     }
 
-    .hero-description {
-        font-size: 15px;
+    .about-image {
+        min-height: 420px;
     }
+}
 
-    /* Кнопка меню */
+/* ===================================
+   8. ТЕЛЕФОНЫ
+=================================== */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 25px 20px;
+    }
 
     .bread-menu {
         width: 68px;
         height: 44px;
     }
 
-    /* Боковая надпись */
-
-    .hero-side-text {
-        font-size: 8px;
-        letter-spacing: 2px;
+    .navigation {
+        top: 85px;
+        left: 20px;
+        right: 20px;
+        width: auto;
+        padding: 25px;
+        gap: 20px;
     }
 
-    /* Коллекция выпечки */
+    .navigation a {
+        font-size: 18px;
+    }
+
+    .hero {
+        min-height: 100svh;
+        padding: 100px 20px 60px;
+    }
+
+    .hero-image {
+        left: -55px;
+        top: 45%;
+        width: 85vw;
+        height: 42vh;opacity: 0.75;
+    }
+
+    .hero-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(65px, 17vw, 105px);
+        letter-spacing: 5px;
+    }
+
+    .hero-subtitle {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-side-text {
+        right: 15px;
+        bottom: 30px;
+        font-size: 8px;
+    }
 
     .menu-section {
         padding: 85px 20px;
     }
 
     .section-heading h2 {
-        font-size: 43px;
-    }
-
-    .menu-reveal {
-        padding: 15px 23px;
-        font-size: 14px;
-    }
-
-    .bread-card img {
-        border-radius: 45% 45% 7px 7px;
-    }
-
-    /* История */
-
-    .about-section {
-        padding: 80px 25px;
-    }
-
-    .about-image {
-        min-height: 380px;
-        border-radius: 200px 200px 0 0;
-    }
-
-    .about-content h2 {
-        font-size: 40px;
-    }
-
-    /* Подвал */
-
-    .footer {
-        padding: 65px 20px 30px;
-    }
-
-    .footer h2 {
-        font-size: 52px;
-        letter-spacing: 8px;
-    }
-}
-
-/* Маленькие телефоны */
-
-@media (max-width: 380px) {
-
-    .hero h1 {
-        font-size: 58px;
-        letter-spacing: 5px;
-    }
-
-    .hero-image {
-        height: 330px;
-    }
-
-    .hero-content {
-        margin-top: 300px;
-    }
-
-    .about-content h2 {
         font-size: 34px;
     }
 
+    .bread-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .bread-card img {
+        height: 320px;
+    }
+
+    .about-section {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        padding: 85px 25px;
+    }
+
+    .about-image {
+        width: 100%;
+        min-height: 350px;
+        height: 350px;
+    }
+
+    .about-content {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .about-content h2 {
+        font-size: 35px;
+    }
+
+    .footer {
+        padding: 60px 20px 30px;
+    }
+
+    .footer h2 {
+        font-size: 45px;
+    }
+
     .footer-navigation {
-        gap: 15px;
-        font-size: 14px;
+        gap: 22px;
     }
 }
 
-/* Учитываем настройки уменьшения анимации */
+/* ===================================
+   9. УМЕНЬШЕНИЕ АНИМАЦИЙ
+=================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
-    }
-}
-
-/* =================================
-   WHEAT — FIX LAYOUT
-================================= */
-
-/* Исправляем раздел О НАС */
-
-.about-section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 7%;
-    width: 100%;
-    padding: 130px 8%;
-}
-
-.about-image {
-    width: 100%;
-    min-width: 0;
-    height: 480px;
-    min-height: 0;
-    background-position: center;
-    background-size: cover;
-}
-
-.about-content {
-    min-width: 0;
-    width: 100%;
-}
-
-.about-content h2 {
-    overflow-wrap: break-word;
-}
-
-/* Исправляем галерею */
-
-.bread-grid {
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-}
-
-.bread-card {
-    min-width: 0;
-    width: 100%;
-}
-
-.bread-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-}
-
-/* Убираем горизонтальное переполнение */
-
-body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-/* Мобильная версия */
-
-@media (max-width: 768px) {
-    .about-section {
-        display: flex;
-        flex-direction: column;
-        gap: 35px;
-        padding: 80px 25px;
-    }
-
-    .about-image {
-        width: 100%;
-        height: 350px;
-    }
-
-    .about-content {
-        width: 100%;
-    }
-
-    .bread-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 420px) {
-    .bread-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* FIX: ABOUT IMAGE */
-
-.about-section .about-image {
-    display: block;
-    width: 100%;
-    height: 480px;
-    min-height: 480px;
-
-    background-image: url("images/bread.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    border-radius: 250px 250px 0 0;
-}
-
-@media (max-width: 768px) {
-    .about-section .about-image {
-        height: 350px;
-        min-height: 350px;
-    }
-}
-/* =================================
-   WHEAT — MOBILE MENU FIX
-================================= */
-
-@media (max-width: 768px) {
-
-    .header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        padding: 25px 20px;
-    }
-
-    .bread-menu {
-        position: relative;
-        z-index: 102;
-        width: 65px;
-        height: 44px;
-    }
-
-    .navigation {
-        position: absolute;
-        top: 85px;
-        left: 20px;
-        right: 20px;
-        width: auto;
-        padding: 25px;
-        gap: 22px;
-        z-index: 101;
-
-        background: #f5eadb;
-        border: 1px solid #e8d8c2;
-        border-radius: 18px;
-        box-shadow: 0 15px 35px rgba(73, 55, 34, 0.12);
-    }
-
-    .navigation a {
-        display: block;
-        font-size: 18px;
-        padding: 5px 0;
-    }
-}
-/* =================================
-   WHEAT — MOBILE ABOUT FIX
-================================= */
-
-@media (max-width: 768px) {
-
-    .about-section {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 30px;
-        padding: 80px 25px;
-    }
-
-    .about-section .about-image {
-        width: 100%;
-        height: 350px;
-        min-height: 350px;
-        flex-shrink: 0;
-    }
-
-    .about-content {
-        display: block;
-        width: 100%;
-        min-height: 200px;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        position: relative;
-        z-index: 2;
-    }
-
-    .about-content > p {
-        line-height: 1.8;
-    }
-
-    .about-content h2 {
-        font-size: 36px;
-        line-height: 1.2;
-    }
-}
-/* WHEAT — NAVIGATION FIX */
-
-.navigation {
-    display: flex !important;
-    flex-direction: column;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-10px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.navigation.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-    z-index: 9999;
-}
-
-@media (max-width: 768px) {
-    .navigation {
-        top: 85px;
-        left: 20px;
-        right: 20px;
-        width: auto;
-    }
-
-    .navigation.active {
-        display: flex !important;
-    }
-
-    .navigation a {
-        display: block;
-        color: #493722;
-        font-size: 18px;
-        padding: 8px 0;
     }
 }
