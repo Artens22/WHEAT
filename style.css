@@ -571,3 +571,24 @@ button {
         transition-duration: 0.01ms !important;
     }
 }
+@media (max-width: 600px) {
+    .menu-section {
+        position: relative;
+        min-height: auto;
+        height: auto;
+        padding: 85px 20px 100px;
+        overflow: visible;
+    }
+
+    .about-section {
+        position: relative;
+        clear: both;
+        margin-top: 0;
+        padding: 85px 25px;
+    }
+
+    .bread-grid {
+        position: relative;
+        width: 100%;
+    }
+}
