@@ -242,8 +242,22 @@ button {
         opacity 0.5s ease;
 }
 
+.bread-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    transition:
+        max-height 0.8s ease,
+        opacity 0.5s ease;
+}
+
 .bread-grid.visible {
-    max-height: 3000px;
+    max-height: 10000px;
     opacity: 1;
     overflow: visible;
 }
@@ -592,3 +606,27 @@ button {
         width: 100%;
     }
 }
+@media (max-width: 600px) {
+    .bread-grid.visible {
+        display: grid;
+        grid-template-columns: 1fr;
+        max-height: 10000px;
+        overflow: visible;
+        padding-bottom: 30px;
+    }
+
+    .bread-card {
+        position: relative;
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .about-section {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        margin-top: 40px;
+        clear: both;
+    }
+   }
